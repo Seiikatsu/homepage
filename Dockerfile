@@ -1,8 +1,9 @@
-FROM node:lts-slim AS base
+FROM node:26-slim AS base
 
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
-RUN corepack enable
+# Node 25+ no longer ships corepack; install pnpm directly (keep in sync with package.json packageManager)
+RUN npm install -g pnpm@11.1.1
 COPY . /app
 WORKDIR /app
 
